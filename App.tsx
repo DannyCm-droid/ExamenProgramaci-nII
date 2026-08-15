@@ -6,6 +6,7 @@ import {
   Button,
   FlatList,
   SafeAreaView,
+  TextInput,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 
@@ -14,6 +15,8 @@ type Tab = 'inicio' | 'estudiantes' | 'estadisticas';
 export default function App() {
   const [tab, setTab] = useState<Tab>('inicio');
   const [contador, setContador] = useState(0);
+  const [nombre, setNombre] = useState('');
+  const [apellido, setApellido] = useState('');
   const [estudiantes, setEstudiantes] = useState([
     'Ana López',
     'Carlos Pérez',
@@ -22,8 +25,12 @@ export default function App() {
   ]);
 
   const agregarEstudiante = () => {
-    const numero = estudiantes.length + 1;
-    setEstudiantes([...estudiantes, `Estudiante ${numero}`]);
+    if (nombre.trim() === '' || apellido.trim() === '') {
+      return;
+    }
+    setEstudiantes([...estudiantes, `${nombre.trim()} ${apellido.trim()}`]);
+    setNombre('');
+    setApellido('');
   };
 
   return (
@@ -48,6 +55,18 @@ export default function App() {
               renderItem={({ item }) => (
                 <Text style={styles.item}>• {item}</Text>
               )}
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Nombre"
+              value={nombre}
+              onChangeText={setNombre}
+            />
+            <TextInput
+              style={styles.input}
+              placeholder="Apellido"
+              value={apellido}
+              onChangeText={setApellido}
             />
             <Button title="Agregar estudiante" onPress={agregarEstudiante} />
           </View>
@@ -102,6 +121,14 @@ const styles = StyleSheet.create({
   item: {
     fontSize: 16,
     paddingVertical: 6,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
   },
   tabs: {
     flexDirection: 'row',
